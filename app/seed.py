@@ -137,7 +137,10 @@ def seed_db():
             print("Admin user already exists.")
 
         # 3. Read spreadsheet
-        excel_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "tabela_jogos_bolao_copa_2026.xlsx"))
+        excel_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "tabela_jogos_bolao_copa_2026.xlsx"))
+        if not os.path.exists(excel_path):
+            excel_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "tabela_jogos_bolao_copa_2026.xlsx"))
+            
         if not os.path.exists(excel_path):
             print(f"Error: Excel file not found at {excel_path}")
             return
